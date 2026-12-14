@@ -62,7 +62,7 @@
 | **Quick code review** | `shallow` | `--depth 1` |
 | **Docs extraction** | `filetype` | `--file-types "md,txt,rst"` |
 | **Config audit** | `sparse` | `--sparse-paths "*.yml,*.json"` |
-| **Structure overview** | `structure` | `--analyze` |
+| **Structure overview** | `structure` | - |
 | **Full development** | `full` | (default) |
 | **Offline work** | `bundle` | - |
 | **Project info** | `metadata` | `--analyze-only` |
@@ -71,9 +71,10 @@
 
 ```bash
 --strategy <type>           # Forking strategy
---depth <n>                 # Commit depth (shallow)
---branch <name>             # Specific branch
---no-fork                   # Skip GitHub fork
+--depth <n>                 # Commit depth (shallow only)
+--branch <name>             # Specific branch (shallow only)
+--fork                      # Fork on GitHub first (full strategy, interactive)
+--no-fork                   # Clone only (the default)
 --target <dir>              # Target directory
 --work-dir <dir>            # Working directory
 --file-types <ext>          # File extensions (comma-separated)
