@@ -216,14 +216,12 @@ grep -r "function\*" .  # Generator patterns
 ./forkme.sh --strategy filetype \
     --file-types "rs,toml" \
     --no-fork \
-    --depth 20 \
     tokio-rs/tokio
 
 # Learning Python patterns
 ./forkme.sh --strategy sparse \
     --sparse-paths "src/,*.py" \
     --no-fork \
-    --depth 10 \
     psf/requests
 ```
 

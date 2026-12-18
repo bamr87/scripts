@@ -174,7 +174,7 @@ ForkMe provides 10 distinct strategies, each optimized for specific workflows:
 ```
 
 **What it does:**
-- Creates a GitHub fork (optional)
+- Creates a GitHub fork first, only with `--fork`; otherwise clones the upstream repository
 - Clones entire repository with full commit history
 - Preserves all branches and tags
 - Suitable for long-term development

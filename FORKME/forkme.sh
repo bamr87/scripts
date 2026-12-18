@@ -156,7 +156,7 @@ ${YELLOW}REPOSITORY URL FORMATS:${NC}
 
 ${YELLOW}FORKING STRATEGIES:${NC}
     ${CYAN}--strategy${NC} <type>
-        ${GREEN}full${NC}           - Complete fork with all history (default)
+        ${GREEN}full${NC}           - Clone with all history (default); forks first only with --fork
         ${GREEN}shallow${NC}        - Shallow clone with limited history
         ${GREEN}sparse${NC}         - Sparse checkout (specific directories only)
         ${GREEN}toplevel${NC}       - Top-level files only (no subdirectories)
@@ -168,24 +168,25 @@ ${YELLOW}FORKING STRATEGIES:${NC}
         ${GREEN}metadata${NC}       - Repository metadata only (no clone)
 
 ${YELLOW}CLONE OPTIONS:${NC}
-    ${CYAN}--depth${NC} <n>         - Limit history to <n> commits (for shallow clones)
-    ${CYAN}--branch${NC} <name>     - Clone specific branch only
-    ${CYAN}--no-fork${NC}           - Skip GitHub fork creation (clone only)
+    ${CYAN}--depth${NC} <n>         - Limit history to <n> commits (shallow strategy only; default 1)
+    ${CYAN}--branch${NC} <name>     - Clone specific branch only (shallow strategy only)
+    ${CYAN}--no-fork${NC}           - Clone only, no GitHub fork (already the default;
+                           cancels an earlier --fork)
     ${CYAN}--target${NC} <dir>      - Target directory for clone
     ${CYAN}--work-dir${NC} <dir>    - Working directory base (default: ./forkme-workspace)
 
 ${YELLOW}FILTERING OPTIONS:${NC}
     ${CYAN}--file-types${NC} <ext>  - Include only specific file types (comma-separated)
                            Example: --file-types "py,js,md"
-    ${CYAN}--include${NC} <pattern> - Include paths matching pattern (can be used multiple times)
-    ${CYAN}--exclude${NC} <pattern> - Exclude paths matching pattern (can be used multiple times)
+    ${CYAN}--include${NC} <pattern> - Reserved: accepted but not applied yet
+    ${CYAN}--exclude${NC} <pattern> - Reserved: accepted but not applied yet
     ${CYAN}--sparse-paths${NC} <p>  - Sparse checkout paths (comma-separated)
                            Example: --sparse-paths "src/,docs/,README.md"
 
 ${YELLOW}ANALYSIS OPTIONS:${NC}
-    ${CYAN}--analyze${NC}           - Perform repository analysis after cloning
+    ${CYAN}--analyze${NC}           - No effect: the structure summary prints after every clone
     ${CYAN}--analyze-only${NC}      - Analyze without cloning (requires GitHub API)
-    ${CYAN}--stats${NC}             - Show repository statistics
+    ${CYAN}--stats${NC}             - Reserved: accepted but not applied yet
 
 ${YELLOW}INTERACTIVE MODE:${NC}
     ${CYAN}--interactive, -i${NC}   - Launch interactive mode: list, filter, and select
@@ -193,7 +194,8 @@ ${YELLOW}INTERACTIVE MODE:${NC}
     ${CYAN}--user${NC} <name>       - GitHub username or org (prompted if omitted)
     ${CYAN}--org${NC} <name>        - Alias for --user (explicit org mode)
     ${CYAN}--clone-all${NC}         - Quick mode: clone all repos without interactive selection
-    ${CYAN}--fork${NC}              - Create GitHub forks (default: clone only)
+    ${CYAN}--fork${NC}              - Create GitHub forks (default: clone only); also applies
+                           to a single repo with the full strategy
     ${CYAN}--tags${NC} <topics>     - Filter repos by GitHub topics/tags (comma-separated)
                            Example: --tags "python,web,cli"
     ${CYAN}--tag-mode${NC} <mode>   - Tag matching mode: 'any' (default) or 'all'
@@ -208,7 +210,7 @@ ${YELLOW}CONTROL OPTIONS:${NC}
 
 ${YELLOW}EXAMPLES:${NC}
 
-    ${GREEN}# Full fork with all history${NC}
+    ${GREEN}# Full clone with all history${NC}
     ./forkme.sh https://github.com/torvalds/linux
 
     ${GREEN}# Shallow clone for quick review (last 1 commit)${NC}
@@ -226,8 +228,8 @@ ${YELLOW}EXAMPLES:${NC}
     ${GREEN}# Analysis strategy (shallow + specific paths)${NC}
     ./forkme.sh --strategy analysis --sparse-paths "src/,package.json" owner/repo
 
-    ${GREEN}# Clone without forking (direct clone)${NC}
-    ./forkme.sh --no-fork --depth 10 owner/repo
+    ${GREEN}# Fork on GitHub, then clone the fork${NC}
+    ./forkme.sh --fork owner/repo
 
     ${GREEN}# Metadata analysis only (no clone)${NC}
     ./forkme.sh --analyze-only owner/repo
@@ -241,8 +243,7 @@ ${YELLOW}EXAMPLES:${NC}
 ${YELLOW}COMMON USE CASES:${NC}
 
     ${CYAN}Security Review:${NC}
-    ./forkme.sh --strategy analysis --sparse-paths "src/,*.config" \\
-                --exclude "node_modules/,*.min.js" owner/repo
+    ./forkme.sh --strategy analysis --sparse-paths "src/,*.config" owner/repo
 
     ${CYAN}Documentation Review:${NC}
     ./forkme.sh --strategy filetype --file-types "md,txt,rst" owner/repo
@@ -251,7 +252,7 @@ ${YELLOW}COMMON USE CASES:${NC}
     ./forkme.sh --strategy sparse --sparse-paths "*.yml,*.json,*.toml,Dockerfile" owner/repo
 
     ${CYAN}Quick Code Structure Review:${NC}
-    ./forkme.sh --strategy structure --analyze owner/repo
+    ./forkme.sh --strategy structure owner/repo
 
     ${CYAN}Testing/Research Clone:${NC}
     ./forkme.sh --strategy shallow --depth 5 --no-fork owner/repo
