@@ -49,7 +49,8 @@ python3 tools/docs_index.py --check                               # docs/README.
 - **Backlog of record:** GitHub Issues with the fleet labels (`.github/sdlc.yml`, `backlog.mode: issues`). Pick up issues labelled `agent:ready`; never touch `agent:hold` or `human-review`.
 - **Definition of Done:** the checklist in `.github/pull_request_template.md`: Conventional Commit title, `shellcheck --severity=warning` clean, `tests/smoke.sh` passing, the README tool index and tool docs matching `--help`, and `CHANGELOG.md` untouched.
 - **Decisions:** ADRs in `docs/adr/NNNN-slug.md`, indexed in `docs/adr/README.md`.
-- **Commits:** Conventional Commits, `type(scope): description` (`feat fix docs refactor test chore ci`). The PR title is the squash subject.
+- **Commits:** Conventional Commits, `type(scope): description` (`feat fix docs refactor test chore ci`). Pull requests land with a merge commit, so every commit on the branch follows this.
+- **Checks:** `.pre-commit-config.yaml` is the one list of lint and format checks, the same in every fleet repo. Set it up once per clone with `pipx install pre-commit && pre-commit install`; the shared CI gate runs the same hooks on the files a pull request changes. Fix what a hook reports: never commit with `--no-verify`, and never edit the file to get past a rule.
 - **Branches:** `feature/`, `fix/`, `docs/`, `refactor/` or `test/` off `main` (the default branch); open a PR, never push to `main`.
 - **Changelog:** `CHANGELOG.md` is written by release-please (`release.yml`, `release-please-config.json`, `.release-please-manifest.json`); never edit it by hand.
 - **README-First, README-Last:** read the nearest `README.md` before changing a directory and update it after. The root `README.md` carries the tool index (its Features table), so adding or renaming a script updates it in the same change.
